@@ -433,7 +433,7 @@ export function apply(ctx) {
       ...tried.map((t) => "  · " + t),
       "",
       "排查建议：",
-      "  1. 确认当前 DSH profile 已安装 shiliu-cad-core（本插件依赖，版本 ^0.1.2）；",
+      "  1. 确认当前 DSH profile 已安装 shiliu-cad-core（本插件依赖，版本 ^0.1.7）；",
       "  2. 或在 profile 配置里把 shiliu-cad-preview.distDir 指向 core 的 dist 目录，",
       "     或设置环境变量 SHILIU_CAD_DIST；",
       "  3. 若本机 core 正常，检查网络是否能访问 cdn.jsdelivr.net（CDN 兜底）。",

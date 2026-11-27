@@ -1,7 +1,7 @@
 {
   "name": "dsh-shiliu-cad-preview",
-  "version": "0.1.8",
-  "description": "十六 CAD：在 DeepSeek Harness 里直接查看与编辑 DWG/DXF 图纸。DWG parsing and rendering are provided by shiliu-cad-core (WebAssembly, built with NSGo).",
+  "version": "0.1.9",
+  "description": "十六 CAD：在 DeepSeek Harness 里直接查看与编辑 DWG/DXF 图纸。DWG parsing and rendering are provided by shiliu-cad-core (WebAssembly).",
   "type": "module",
   "license": "MIT",
   "exports": {
@@ -25,7 +25,7 @@
     "dsh": ">=0.2.0"
   },
   "dependencies": {
-    "shiliu-cad-core": "^0.1.5"
+    "shiliu-cad-core": "^0.1.7"
   },
   "dsh": {
     "bundle": {
