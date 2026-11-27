@@ -1,0 +1,62 @@
+{
+  "name": "dsh-shiliu-cad-preview",
+  "version": "0.1.2",
+  "description": "十六 CAD：在 DeepSeek Harness 里直接查看与编辑 DWG/DXF 图纸。DWG parsing and rendering are provided by shiliu-cad-core (WebAssembly, built with NSGo).",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg",
+    "./icon.svg": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "icon.svg",
+    "assets/icon-180.png"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0"
+  },
+  "dependencies": {
+    "shiliu-cad-core": "^0.1.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "plugin",
+    "cad",
+    "dwg",
+    "dxf",
+    "preview",
+    "十六cad"
+  ],
+  "main": "./index.js",
+  "icon": "./icon.svg",
+  "homepage": "https://github.com/jsnancy/dsh-shiliu-cad-preview",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jsnancy/dsh-shiliu-cad-preview.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jsnancy/dsh-shiliu-cad-preview/issues"
+  },
+  "author": "jsnancy"
+}

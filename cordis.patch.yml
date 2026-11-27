@@ -1,0 +1,5 @@
+# 十六 CAD：把插件条目插进 DSH 的组合配置。
+- insert:
+    - id: shiliu-cad-preview
+      name: dsh-shiliu-cad-preview
+      config: {}
