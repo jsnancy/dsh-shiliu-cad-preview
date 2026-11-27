@@ -12,7 +12,7 @@ PNG 导出这些能力全部在核心组件 [`shiliu-cad-core`](https://www.npmj
 里（用 [NSGo](https://github.com/nsgo-dev/nsgo) 编译成 WebAssembly）。核心组件升级后，
 本插件跟随升级即可获得新能力，插件本身不需要改渲染逻辑。
 
-![CAD 视图：内置示例 DG9 洞门加固 4 种布桩](assets/screenshot-cad.png)
+![CAD 视图](assets/screenshot-cad.png)
 
 ### 安装
 
@@ -45,7 +45,7 @@ npm i dsh-shiliu-cad-preview
 
 打开 DSH 后，在输入框下方会出现「十六 CAD」按钮；点开是一个全屏面板：
 
-- 左侧是文件清单：内置示例直接点开，`$DSH_HOME/shiliu-cad/files/` 下放的
+- 左侧是文件清单：内置图纸直接点开，`$DSH_HOME/shiliu-cad/files/` 下放的
   `.dwg` / `.dxf` 会出现在「我的图纸」里（外部文件预览在下一版接入）。
 - 右侧是 CAD 视图：滚轮缩放、拖动平移、单击选中线段、工具栏删除/撤销、
   主题切换、导出当前视图为 PNG。
@@ -63,8 +63,8 @@ npm i dsh-shiliu-cad-preview
 | 路由 | 说明 |
 | --- | --- |
 | `GET /shiliu-cad/dist/<file>` | 转发 `shiliu-cad-core` 的构建产物（wasm / loader / 样式），逐文件注册 |
-| `GET /shiliu-cad/api/files` | 文件清单（内置示例 + 用户目录），返回 `{ ok, coreReady, files }` |
-| `GET /shiliu-cad/view?doc=N` | iframe 承载页，按序号打开内置示例 |
+| `GET /shiliu-cad/api/files` | 文件清单（内置图纸 + 用户目录），返回 `{ ok, coreReady, files }` |
+| `GET /shiliu-cad/view?doc=N` | iframe 承载页，按序号打开图纸 |
 
 ### 平台
 
