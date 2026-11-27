@@ -10,8 +10,7 @@
 ## 中文
 
 DWG 解析、光栅渲染、缩放平移、拾取高亮、删除撤销、PNG 导出这些能力都在核心组件
-[`shiliu-cad-core`](https://www.npmjs.com/package/shiliu-cad-core) 里（用
-[NSGo](https://github.com/nsgo-dev/nsgo) 编译成 WebAssembly）。插件只做集成，
+[`shiliu-cad-core`](https://www.npmjs.com/package/shiliu-cad-core) 里。插件只做集成，
 核心升级后跟随升级即可获得新能力。
 
 ### 安装
@@ -20,16 +19,9 @@ DWG 解析、光栅渲染、缩放平移、拾取高亮、删除撤销、PNG 导
 dsh plugin --profile desktop add dsh-shiliu-cad-preview
 ```
 
-`shiliu-cad-core` 作为依赖自动安装（约 51 MB，含 wasm 产物）。插件按「自身依赖树 →
-源码仓库 `../packages/shiliu-cad-core` → `$DSH_HOME/profiles/*/node_modules/`」的顺序
-找它的 `dist`。
-
-用 `link:` 开发时 pnpm 不会替插件装依赖，需要在同一 profile 里也 link 核心包，否则
-面板会报「CAD 组件加载失败」：
-
-```sh
-pnpm add shiliu-cad-core@link:/path/to/shiliu-cad-core
-```
+`desktop` 是桌面版使用的 profile；命令用 DeepSeek Harness 自带的 `dsh`，也可以在
+**Plugins** 里搜索 `dsh-shiliu-cad-preview` 安装。`shiliu-cad-core` 作为依赖自动安装
+（约 51 MB，含 wasm 产物）。
 
 ### 使用
 
@@ -42,8 +34,8 @@ pnpm add shiliu-cad-core@link:/path/to/shiliu-cad-core
 - **最近** — 最近打开的 24 个图纸，跨会话保留。
 - **打开本地文件** — 选本机图纸，也可以直接把文件拖进右侧视图。
 
-右栏：滚轮缩放、拖动平移、单击拾取、删除 / 撤销、导出当前视图为 PNG。图纸字节只在
-本机解析，不上传。
+右栏：滚轮缩放、拖动平移、单击拾取、删除 / 撤销、导出当前视图为 PNG。右上角
+**EN / 中** 切换界面语言。图纸字节只在本机解析，不上传。
 
 底部 **自动 / 浅色 / 深色** 控制外观：自动跟随系统，手动选择会记住，并同时作用于
 面板与 CAD 画布。
@@ -76,8 +68,7 @@ MIT。
 ## English
 
 DWG parsing, rasterization, zoom/pan, picking, delete/undo and PNG export all live in
-[`shiliu-cad-core`](https://www.npmjs.com/package/shiliu-cad-core), a WebAssembly build
-compiled with [NSGo](https://github.com/nsgo-dev/nsgo). The plugin is only the
+[`shiliu-cad-core`](https://www.npmjs.com/package/shiliu-cad-core). The plugin is only the
 integration layer.
 
 ### Install
@@ -86,17 +77,9 @@ integration layer.
 dsh plugin --profile desktop add dsh-shiliu-cad-preview
 ```
 
-`shiliu-cad-core` ships as a dependency (~51 MB with the wasm build). The plugin looks
-for its `dist` in this order: the plugin's own dependency tree →
-`../packages/shiliu-cad-core` in the source repo → `$DSH_HOME/profiles/*/node_modules/`.
-
-With a `link:` install pnpm does not install the plugin's dependencies, so link the
-core into the same profile as well — otherwise the panel reports
-"CAD component failed to load":
-
-```sh
-pnpm add shiliu-cad-core@link:/path/to/shiliu-cad-core
-```
+`desktop` is the profile used by the desktop app. Run this with the bundled `dsh`, or
+install `dsh-shiliu-cad-preview` from **Plugins**. `shiliu-cad-core` ships as a dependency
+(~51 MB with the wasm build).
 
 ### Use
 
@@ -107,7 +90,8 @@ Left: **Drawings** (built-in samples), **Mine** (`.dwg` / `.dxf` under
 across sessions), and **Open local file** — or drop a file on the view.
 
 Right: wheel to zoom, drag to pan, click to pick, delete/undo, export the current view
-as PNG. Drawing bytes are parsed on this machine and never uploaded.
+as PNG. The **EN / 中** switch at the top right changes the panel language. Drawing bytes
+are parsed on this machine and never uploaded.
 
 **Auto / Light / Dark** at the bottom controls the appearance; a manual choice is
 remembered and applies to both the panel and the canvas.
