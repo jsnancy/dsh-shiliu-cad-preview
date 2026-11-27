@@ -19,7 +19,6 @@
     "cordis.patch.yml",
     "README.md",
     "icon.svg",
-    "assets/icon-180.png",
     "icon.png"
   ],
   "engines": {
