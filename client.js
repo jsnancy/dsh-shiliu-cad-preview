@@ -132,8 +132,30 @@ window.__ModuleLoader__.load({
       )
     }
 
+    let setPanelOpen = null
+
+    function CadEntry() {
+      return h('button', {
+        onClick: () => setPanelOpen && setPanelOpen(true),
+        style: {
+          display: 'flex', alignItems: 'center', gap: 8, width: '100%', padding: '6px 8px',
+          borderRadius: 8, border: 0, background: 'transparent', cursor: 'pointer',
+          color: 'inherit', font: 'inherit', textAlign: 'left',
+        },
+      },
+        h('span', { style: { width: 14, height: 14, display: 'inline-flex' } },
+          h('svg', { viewBox: '0 0 180 180', width: 14, height: 14 },
+            h('rect', { x: 12, y: 16, width: 156, height: 148, rx: 18, fill: 'none', stroke: 'currentColor', strokeWidth: 14 }),
+            h('line', { x1: 34, y1: 124, x2: 146, y2: 124, stroke: 'currentColor', strokeWidth: 12 }),
+            h('circle', { cx: 90, cy: 105, r: 18, fill: 'none', stroke: '#ff6b00', strokeWidth: 16 }),
+          )),
+        h('span', { style: { flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, '十六 CAD'),
+      )
+    }
+
     function DockButton() {
       const [open, setOpen] = React.useState(false)
+      setPanelOpen = setOpen
       return h(React.Fragment, null,
         h('button', {
           onClick: () => setOpen(true),
@@ -157,6 +179,8 @@ window.__ModuleLoader__.load({
       apply(ctx) {
         ctx.slots.inject('conversation.composer.dock', () =>
           ctx.slots.register({ name: 'conversation.composer.dock', id: 'shiliu-cad-preview', order: 40 }, DockButton))
+        ctx.slots.inject('sidebar.panellist', () =>
+          ctx.slots.register({ name: 'sidebar.panellist', id: 'shiliu-cad-preview', order: 60, label: '十六 CAD' }, CadEntry))
       },
     }
   },
