@@ -25,7 +25,7 @@ window.__ModuleLoader__.load({
     }
 
     const CSS = `
-.scp-root{position:fixed;inset:0;z-index:60;display:flex;background:var(--scp-bg);color:var(--scp-fg);
+.scp-root{width:100%;height:100%;display:flex;background:var(--scp-bg);color:var(--scp-fg);
   font:13px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 .scp-root[data-theme=light]{--scp-bg:#f5f6f8;--scp-fg:#1f2328;--scp-side:#ffffff;--scp-line:rgba(0,0,0,.09);
   --scp-muted:#6b7280;--scp-hover:rgba(0,0,0,.05);--scp-active:rgba(255,176,32,.14);--scp-accent:#e08700}
@@ -77,7 +77,7 @@ window.__ModuleLoader__.load({
       return data
     }
 
-    function CadPanel({ onClose }) {
+    function CadPanel({ onClose } = {}) {
       ensureCSS()
       const [lang, setLang] = React.useState('zh')
       const [theme, setTheme] = React.useState(() => (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'))
@@ -89,6 +89,7 @@ window.__ModuleLoader__.load({
       const user = files.filter((f) => !f.builtin)
 
       React.useEffect(() => {
+        if (!onClose) return undefined
         const onKey = (e) => { if (e.key === 'Escape') onClose() }
         window.addEventListener('keydown', onKey)
         return () => window.removeEventListener('keydown', onKey)
@@ -125,62 +126,33 @@ window.__ModuleLoader__.load({
             h('span', null, files.find((f) => f.index === doc)?.name || ''),
             h('span', null, '·'),
             h('span', null, t.hints),
-            h('button', { className: 'scp-close', onClick: onClose }, 'Esc'),
+            onClose ? h('button', { className: 'scp-close', onClick: onClose }, 'Esc') : null,
           ),
           h('iframe', { className: 'scp-frame', src: VIEW(doc), title: 'CAD' }),
         ),
       )
     }
 
-    let setPanelOpen = null
-
-    function CadEntry() {
-      return h('button', {
-        onClick: () => setPanelOpen && setPanelOpen(true),
-        style: {
-          display: 'flex', alignItems: 'center', gap: 8, width: '100%', padding: '6px 8px',
-          borderRadius: 8, border: 0, background: 'transparent', cursor: 'pointer',
-          color: 'inherit', font: 'inherit', textAlign: 'left',
-        },
+    function CadIcon(props) {
+      const size = (props && props.size) || 18
+      return h('svg', {
+        viewBox: '0 0 180 180', width: size, height: size, 'aria-hidden': 'true',
+        style: { width: size + 'px', height: size + 'px', display: 'block', borderRadius: Math.round(size * 0.22) + 'px' },
       },
-        h('span', { style: { width: 14, height: 14, display: 'inline-flex' } },
-          h('svg', { viewBox: '0 0 180 180', width: 14, height: 14 },
-            h('rect', { x: 12, y: 16, width: 156, height: 148, rx: 18, fill: 'none', stroke: 'currentColor', strokeWidth: 14 }),
-            h('line', { x1: 34, y1: 124, x2: 146, y2: 124, stroke: 'currentColor', strokeWidth: 12 }),
-            h('circle', { cx: 90, cy: 105, r: 18, fill: 'none', stroke: '#ff6b00', strokeWidth: 16 }),
-          )),
-        h('span', { style: { flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, '十六 CAD'),
-      )
-    }
-
-    function DockButton() {
-      const [open, setOpen] = React.useState(false)
-      setPanelOpen = setOpen
-      return h(React.Fragment, null,
-        h('button', {
-          onClick: () => setOpen(true),
-          style: {
-            display: 'inline-flex', alignItems: 'center', gap: 6, padding: '4px 10px', borderRadius: 999,
-            border: '1px solid rgba(127,127,127,.35)', background: 'transparent', cursor: 'pointer',
-            fontSize: 12, lineHeight: 1.4,
-          },
-        },
-          h('span', {
-            style: { width: 6, height: 6, borderRadius: '50%', background: '#ff6b6b', display: 'inline-block' },
-          }),
-          '十六 CAD',
-        ),
-        open ? h(CadPanel, { onClose: () => setOpen(false) }) : null,
+        h('rect', { x: 0, y: 0, width: 180, height: 180, rx: 40, fill: '#26272b' }),
+        h('rect', { x: 26, y: 30, width: 128, height: 120, rx: 14, fill: 'none', stroke: '#ffffff', strokeWidth: 9 }),
+        h('line', { x1: 40, y1: 122, x2: 140, y2: 122, stroke: '#ffffff', strokeWidth: 8 }),
+        h('circle', { cx: 90, cy: 105, r: 18, fill: 'none', stroke: '#ffb020', strokeWidth: 12 }),
       )
     }
 
     return {
       inject: ['slots'],
       apply(ctx) {
-        ctx.slots.inject('conversation.composer.dock', () =>
-          ctx.slots.register({ name: 'conversation.composer.dock', id: 'shiliu-cad-preview', order: 40 }, DockButton))
         ctx.slots.inject('sidebar.panellist', () =>
-          ctx.slots.register({ name: 'sidebar.panellist', id: 'shiliu-cad-preview', order: 60, label: '十六 CAD' }, CadEntry))
+          ctx.slots.register({ name: 'sidebar.panellist', id: 'shiliu-cad-preview', order: 60, label: '十六 CAD' }, CadIcon))
+        ctx.slots.inject('main', () =>
+          ctx.slots.register({ name: 'main', key: 'shiliu-cad-preview' }, CadPanel))
       },
     }
   },
