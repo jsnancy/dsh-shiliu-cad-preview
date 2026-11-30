@@ -13,6 +13,10 @@
  *   GET  /shiliu-cad/view?src=     承载页：把字节交给组件并挂载
  *
  * 图纸一律在本机解析，没有任何上传到远端的行为。
+ *
+ * 安全：这些路由挂在裸 webServer 上，不经过宿主自己的 Connection 围栏，所以每个
+ * 路由开头都先问一次 `ctx.connection.requestRejection`。没过门的请求（浏览器里
+ * 任意打开的网页、别的站点发起的跨域请求、没登录的浏览器）一律拒绝。
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
@@ -20,7 +24,7 @@ import { dirname, extname, join, normalize, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 export const name = 'shiliu-cad-preview'
-export const inject = ['webServer']
+export const inject = ['webServer', 'connection']
 
 const PLUGIN_ROOT = dirname(fileURLToPath(import.meta.url))
 
@@ -182,6 +186,37 @@ function json(data, status = 200) {
   })
 }
 
+/** 拒绝原因：Connection 给 401/403，宿主没有这个服务时是 503。 */
+function rejectionText(status) {
+  if (status === 401) return 'unauthorized'
+  if (status === 403) return 'forbidden'
+  return 'connection service unavailable'
+}
+
+/**
+ * 问一次 Connection：放行返回 null，否则返回拒绝状态码。
+ * Web Request 的 Headers 和 node 的普通 headers 对象都符合它的入参形状。
+ */
+function admit(ctx, request) {
+  const connection = Reflect.get(ctx, 'connection')
+  if (connection === undefined || typeof connection.requestRejection !== 'function') return 503
+  try {
+    return connection.requestRejection({ headers: request.headers }) ?? null
+  } catch {
+    // 判定本身出错时按拒绝处理，不能因为异常放行。
+    return 403
+  }
+}
+
+/** 原始 handler 路由里把拒绝写回响应体。 */
+function deny(res, status) {
+  res.writeHead(status, {
+    'content-type': 'application/json; charset=utf-8',
+    'cache-control': 'no-store',
+  })
+  res.end(JSON.stringify({ ok: false, error: rejectionText(status) }))
+}
+
 /** 面板与 view 页共用的样张地址：内置图纸走 wasm 内嵌，用户图纸走文件接口。 */
 function fileSrc(user) {
   return `user:${user}`
@@ -211,7 +246,9 @@ export function apply(ctx) {
       ctx.effect(() => ctx.webServer.register({
         kind: 'exact',
         path: `/shiliu-cad/dist/${f}`,
-        resource: async () => {
+        resource: async (request) => {
+          const rejection = admit(ctx, request)
+          if (rejection !== null) return json({ ok: false, error: rejectionText(rejection) }, rejection)
           const body = readFileSync(file)
           const type = MIME[extname(f).toLowerCase()] ?? 'application/octet-stream'
           return new Response(body, {
@@ -226,7 +263,9 @@ export function apply(ctx) {
   ctx.effect(() => ctx.webServer.register({
     kind: 'exact',
     path: '/shiliu-cad/icon.png',
-    resource: async () => {
+    resource: async (request) => {
+      const rejection = admit(ctx, request)
+      if (rejection !== null) return json({ ok: false, error: rejectionText(rejection) }, rejection)
       const body = readFileSync(join(PLUGIN_ROOT, 'icon.png'))
       return new Response(body, {
         headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=86400' },
@@ -237,18 +276,26 @@ export function apply(ctx) {
   ctx.effect(() => ctx.webServer.register({
     kind: 'exact',
     path: '/shiliu-cad/api/files',
-    resource: async () => json({
-      ok: true,
-      coreReady: Boolean(coreDist),
-      files: [...BUILTIN, ...listUserFiles(ctx)],
-    }),
+    resource: async (request) => {
+      const rejection = admit(ctx, request)
+      if (rejection !== null) return json({ ok: false, error: rejectionText(rejection) }, rejection)
+      return json({
+        ok: true,
+        coreReady: Boolean(coreDist),
+        files: [...BUILTIN, ...listUserFiles(ctx)],
+      })
+    },
   }), 'shiliu-cad files route')
 
   // 3) 最近打开
   ctx.effect(() => ctx.webServer.register({
     kind: 'exact',
     path: '/shiliu-cad/api/history',
-    resource: async () => json({ ok: true, items: readHistory(ctx) }),
+    resource: async (request) => {
+      const rejection = admit(ctx, request)
+      if (rejection !== null) return json({ ok: false, error: rejectionText(rejection) }, rejection)
+      return json({ ok: true, items: readHistory(ctx) })
+    },
   }), 'shiliu-cad history route')
 
   // 4) 上传：请求体就是文件字节，文件名在 query 上。
@@ -258,6 +305,11 @@ export function apply(ctx) {
     kind: 'exact',
     path: '/shiliu-cad/api/upload',
     handler: async (req, res) => {
+      const rejection = admit(ctx, req)
+      if (rejection !== null) {
+        deny(res, rejection)
+        return
+      }
       if (req.method !== 'POST') {
         res.writeHead(405, { allow: 'GET, HEAD' })
         res.end()
@@ -309,6 +361,11 @@ export function apply(ctx) {
     kind: 'exact',
     path: '/shiliu-cad/api/open',
     handler: async (req, res) => {
+      const rejection = admit(ctx, req)
+      if (rejection !== null) {
+        deny(res, rejection)
+        return
+      }
       const reply = (status, data) => {
         res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' })
         res.end(JSON.stringify(data))
@@ -347,6 +404,8 @@ export function apply(ctx) {
     kind: 'exact',
     path: '/shiliu-cad/file',
     resource: async (request) => {
+      const rejection = admit(ctx, request)
+      if (rejection !== null) return json({ ok: false, error: rejectionText(rejection) }, rejection)
       const url = new URL(request.url)
       const src = url.searchParams.get('src') ?? ''
       if (!src.startsWith('user:')) return json({ ok: false, error: '只有用户图纸需要读取字节' }, 400)
@@ -370,6 +429,8 @@ export function apply(ctx) {
     kind: 'exact',
     path: '/shiliu-cad/view',
     resource: async (request) => {
+      const rejection = admit(ctx, request)
+      if (rejection !== null) return json({ ok: false, error: rejectionText(rejection) }, rejection)
       const url = new URL(request.url)
       const rawSrc = url.searchParams.get('src')
       const src = rawSrc && /^(builtin:\d+|user:.+)$/.test(rawSrc) ? rawSrc : 'builtin:0'

@@ -61,6 +61,12 @@ dsh plugin --profile desktop add dsh-shiliu-cad-preview
 
 `src` 为 `builtin:<序号>` 或 `user:<文件名>`；上传上限 300 MB，只收 `.dwg` / `.dxf`。
 
+### 访问控制
+
+所有路由，包括核心 dist 静态资源和 iframe 承载页，进入处理前都先调用
+`ctx.connection.requestRejection`：带 DSH 有效浏览器凭据的请求放行；没有凭据或来源不符的请求返回
+`401` 或 `403`，连接服务不可用时返回 `503`。浏览器里其他页面无法直接调用这些路由。
+
 ### 许可
 
 MIT。
@@ -117,6 +123,13 @@ remembered and applies to both the panel and the canvas.
 
 `src` is `builtin:<n>` or `user:<name>`. Uploads are capped at 300 MB and accept
 `.dwg` / `.dxf` only.
+
+### Access control
+
+Every route — core dist assets and the iframe host page included — first calls
+`ctx.connection.requestRejection`: requests carrying a valid DSH browser credential are served,
+requests without one or from another origin get `401` or `403`, and an unavailable connection
+service gets `503`. A page open elsewhere in the browser cannot call these routes.
 
 ### License
 
