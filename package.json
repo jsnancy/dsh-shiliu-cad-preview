@@ -1,6 +1,6 @@
 {
   "name": "dsh-shiliu-cad-preview",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "十六 CAD：在 DeepSeek Harness 里直接查看 DWG/DXF 图纸。解析与 GPU 渲染由 Rust/WebAssembly 核（shiliu-cad-core）在浏览器内完成。",
   "type": "module",
   "license": "MIT",
