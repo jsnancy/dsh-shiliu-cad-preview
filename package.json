@@ -1,7 +1,7 @@
 {
   "name": "dsh-shiliu-cad-preview",
-  "version": "0.1.10",
-  "description": "十六 CAD：在 DeepSeek Harness 里直接查看与编辑 DWG/DXF 图纸。DWG parsing and rendering are provided by shiliu-cad-core (WebAssembly).",
+  "version": "0.2.4",
+  "description": "十六 CAD：在 DeepSeek Harness 里直接查看 DWG/DXF 图纸。解析与 GPU 渲染由 Rust/WebAssembly 核（shiliu-cad-core）在浏览器内完成。",
   "type": "module",
   "license": "MIT",
   "exports": {
@@ -9,14 +9,18 @@
     "./client": "./client.js",
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg",
     "./icon.svg": "./icon.svg",
-    "./icon.png": "./icon.png"
+    "./icon.png": "./icon.png",
+    "./docs/*": "./docs/*"
   },
   "files": [
     "index.js",
     "client.js",
     "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
     "README.md",
     "icon.svg",
     "icon.png"
@@ -25,7 +29,7 @@
     "dsh": ">=0.2.0"
   },
   "dependencies": {
-    "shiliu-cad-core": "^0.1.7"
+    "shiliu-cad-core": "^0.2.4"
   },
   "dsh": {
     "bundle": {

@@ -1,8 +1,9 @@
 /**
  * dsh-shiliu-cad-preview · Host 半边
  *
- * 十六 CAD 只做集成：CAD 的解析、渲染、交互全在 shiliu-cad-core（NSGo 编译出的
- * WebAssembly 应用）里。这里负责把组件产物发给浏览器，并管理用户选的图纸：
+ * 十六 CAD 只做集成：CAD 的解析、渲染、交互全在 shiliu-cad-core（Rust 编译出的
+ * WebAssembly 渲染核，wgpu / WebGPU，WebGL2 兜底）里。这里负责把组件产物发给
+ * 浏览器，并管理用户选的图纸：
  *
  *   GET  /shiliu-cad/dist/*        组件构建产物（原样转发 shiliu-cad-core/dist）
  *   GET  /shiliu-cad/api/files     图纸清单（内置示例 + 用户文件）
@@ -101,7 +102,7 @@ const MIME = {
   '.woff2': 'font/woff2',
 }
 
-/** 内置示例（shiliu-cad-core 的 wasm 里 embed 了这张图纸）。 */
+/** 内置示例（随 shiliu-cad-core 的 dist 一起发布，dist/sample.dwg）。 */
 const BUILTIN = [
   { id: 'builtin:0', index: 0, name: 'AC-02-D_t8.dwg', label: '示例图纸', size: 6458048, builtin: true },
 ]
@@ -453,7 +454,7 @@ export function apply(ctx) {
   const bases = [LOCAL, CDN];
   const src = ${JSON.stringify(src)};
   const docIndex = ${docIndex};
-  // 组件按这个全局决定初次外观（Go 侧读 parent.__shiliuCadTheme）。
+  // 组件按这个全局决定初次外观（挂载入口读 globalThis.__shiliuCadTheme）。
   globalThis.__shiliuCadTheme = ${JSON.stringify(theme)};
   const tried = [];
   let lastErr;
@@ -494,7 +495,7 @@ export function apply(ctx) {
       ...tried.map((t) => "  · " + t),
       "",
       "排查建议：",
-      "  1. 确认当前 DSH profile 已安装 shiliu-cad-core（本插件依赖，版本 ^0.1.7）；",
+      "  1. 确认当前 DSH profile 已安装 shiliu-cad-core（本插件依赖，版本 ^0.2.4）；",
       "  2. 或在 profile 配置里把 shiliu-cad-preview.distDir 指向 core 的 dist 目录，",
       "     或设置环境变量 SHILIU_CAD_DIST；",
       "  3. 若本机 core 正常，检查网络是否能访问 cdn.jsdelivr.net（CDN 兜底）。",
