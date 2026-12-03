@@ -2,6 +2,6 @@
   "meta": {
     "title": "十六 CAD",
     "description": "在 DeepSeek Harness 里直接查看 DWG / DXF 图纸，解析与渲染由 Rust/WebAssembly 核在本机完成，不上传、不依赖 CAD 服务端。",
-    "detail": "docs/DETAIL.md"
+    "detail": "docs/DETAIL.zh-CN.md"
   }
 }

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "十六 CAD",
+    "description": "Affichez des dessins DWG et DXF directement dans DeepSeek Harness. L’analyse et le rendu GPU s’exécutent localement dans un cœur Rust/WebAssembly — aucun envoi, aucun serveur de CAO.",
+    "detail": "docs/DETAIL.fr.md"
+  }
+}

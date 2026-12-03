@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "十六 CAD",
+    "description": "DeepSeek Harness 上で DWG / DXF 図面を直接表示します。解析と GPU レンダリングは Rust/WebAssembly コアが端末内で行い、アップロードも CAD サーバーも不要です。",
+    "detail": "docs/DETAIL.ja.md"
+  }
+}

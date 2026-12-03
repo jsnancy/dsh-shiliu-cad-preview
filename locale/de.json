@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "十六 CAD",
+    "description": "DWG- und DXF-Zeichnungen direkt in DeepSeek Harness ansehen. Parsen und GPU-Rendering laufen lokal in einem Rust/WebAssembly-Kern – kein Upload, kein CAD-Server.",
+    "detail": "docs/DETAIL.de.md"
+  }
+}
