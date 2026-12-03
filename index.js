@@ -80,10 +80,10 @@ function coreCandidates(ctx) {
 /** 找到 shiliu-cad-core 的 dist 目录；找不到返回 null。 */
 function resolveCoreDist(ctx) {
   const override = ctx.get?.('shiliu-cad-preview')?.distDir ?? process.env.SHILIU_CAD_DIST
-  if (override && existsSync(join(override, 'nsgo.json'))) return override
+  if (override && existsSync(join(override, 'manifest.json'))) return override
   for (const root of coreCandidates(ctx)) {
     const dist = join(root, 'dist')
-    if (existsSync(join(dist, 'nsgo.json'))) return dist
+    if (existsSync(join(dist, 'manifest.json'))) return dist
   }
   return null
 }
@@ -467,7 +467,7 @@ export function apply(ctx) {
         const bytes = new Uint8Array(await res.arrayBuffer());
         globalThis.__shiliuCadDWG = { name: src.slice(5), data: bytes };
       }
-      const config = await (await fetch(new URL("nsgo.json", base), { cache: "no-cache" })).json();
+      const config = await (await fetch(new URL("manifest.json", base), { cache: "no-cache" })).json();
       const { mount } = await import(new URL(config.loader, base).href);
       await mount(document.getElementById("host"), base.href, { config, doc: docIndex });
       lastErr = null;
@@ -495,7 +495,7 @@ export function apply(ctx) {
       ...tried.map((t) => "  · " + t),
       "",
       "排查建议：",
-      "  1. 确认当前 DSH profile 已安装 shiliu-cad-core（本插件依赖，版本 ^0.2.4）；",
+      "  1. 确认当前 DSH profile 已安装 shiliu-cad-core（本插件依赖，版本 ^0.2.5）；",
       "  2. 或在 profile 配置里把 shiliu-cad-preview.distDir 指向 core 的 dist 目录，",
       "     或设置环境变量 SHILIU_CAD_DIST；",
       "  3. 若本机 core 正常，检查网络是否能访问 cdn.jsdelivr.net（CDN 兜底）。",
