@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Sixteenth CAD",
+    "description": "View DWG and DXF drawings inside DeepSeek Harness. Parsing and GPU rendering run locally in a Rust/WebAssembly core — no upload, no CAD server.",
+    "detail": "docs/DETAIL.md"
+  }
+}
