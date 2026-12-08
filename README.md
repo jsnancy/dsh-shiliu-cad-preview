@@ -23,7 +23,7 @@ dsh plugin --profile desktop add dsh-shiliu-cad-preview
 ```
 
 You can also search for `dsh-shiliu-cad-preview` under **Plugins**. `shiliu-cad-core` is
-installed as a dependency (about 10 MB unpacked: a 3.6 MB wasm binary, the 6.2 MB built-in
+installed as a dependency (about 10 MB unpacked: a 3.7 MB wasm binary, the 6.2 MB built-in
 sample drawing, and roughly 180 KB of scripts).
 
 ## Usage
@@ -57,8 +57,8 @@ two fingers pinch on touch screens; `Alt`/`Option` plus two clicks measures dist
 
 | drawing | segments | texts | fills | frame | wasm heap peak |
 | --- | --- | --- | --- | --- | --- |
-| AC-02-D_t8.dwg (6.2 MB) | 3,431,058 | 1,902 | 2,261 | 9.6 ms | 98 MB |
-| AC-02-ES_t8.dwg (1.3 MB) | 5,009,197 | 6,531 | 790 | 14.3 ms | 124 MB |
+| AC-02-D_t8.dwg (6.2 MB) | 353,344 | 1,903 | 2,261 | 2.6 ms | 61 MB |
+| AC-02-ES_t8.dwg (1.3 MB) | 765,521 | 6,531 | 790 | 6.4 ms | 52 MB |
 
 Decoding a large drawing (about 30 ms) happens in the worker; the main thread only carries the
 GPU upload, so the panel stays interactive while a drawing opens.

@@ -18,7 +18,7 @@ Le thème clair ne change que le fond — les couleurs proviennent toujours des 
 dsh plugin --profile desktop add dsh-shiliu-cad-preview
 ```
 
-Vous pouvez aussi rechercher `dsh-shiliu-cad-preview` sous **Plugins**. `shiliu-cad-core` est installé comme dépendance (environ 10 MB une fois décompressé : un binaire wasm de 3.6 MB, le dessin d'exemple intégré de 6.2 MB et environ 180 KB de scripts).
+Vous pouvez aussi rechercher `dsh-shiliu-cad-preview` sous **Plugins**. `shiliu-cad-core` est installé comme dépendance (environ 10 MB une fois décompressé : un binaire wasm de 3.7 MB, le dessin d'exemple intégré de 6.2 MB et environ 180 KB de scripts).
 
 ## Utilisation
 
@@ -42,8 +42,8 @@ Interaction : la molette zoome autour du curseur, le glisser déplace la vue, un
 
 | dessin | segments | textes | remplissages | image | pic du tas wasm |
 | --- | --- | --- | --- | --- | --- |
-| AC-02-D_t8.dwg (6.2 MB) | 3,431,058 | 1,902 | 2,261 | 9.6 ms | 98 MB |
-| AC-02-ES_t8.dwg (1.3 MB) | 5,009,197 | 6,531 | 790 | 14.3 ms | 124 MB |
+| AC-02-D_t8.dwg (6.2 MB) | 353,344 | 1,903 | 2,261 | 2.6 ms | 61 MB |
+| AC-02-ES_t8.dwg (1.3 MB) | 765,521 | 6,531 | 790 | 6.4 ms | 52 MB |
 
 Le décodage d'un grand dessin (environ 30 ms) a lieu dans le worker ; le thread principal ne prend en charge que le téléversement GPU, si bien que le panneau reste interactif pendant l'ouverture.
 

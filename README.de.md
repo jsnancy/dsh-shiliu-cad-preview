@@ -18,7 +18,7 @@ Das helle Theme schaltet nur den Hintergrund um — die Farben stammen weiterhin
 dsh plugin --profile desktop add dsh-shiliu-cad-preview
 ```
 
-Sie können `dsh-shiliu-cad-preview` auch unter **Plugins** suchen. `shiliu-cad-core` wird als Abhängigkeit installiert (etwa 10 MB entpackt: eine 3.6 MB große wasm-Binärdatei, die 6.2 MB große integrierte Beispielzeichnung und rund 180 KB Skripte).
+Sie können `dsh-shiliu-cad-preview` auch unter **Plugins** suchen. `shiliu-cad-core` wird als Abhängigkeit installiert (etwa 10 MB entpackt: eine 3.7 MB große wasm-Binärdatei, die 6.2 MB große integrierte Beispielzeichnung und rund 180 KB Skripte).
 
 ## Verwendung
 
@@ -42,8 +42,8 @@ Bedienung: Das Mausrad zoomt um den Cursor, Ziehen verschiebt den Ausschnitt, ei
 
 | Zeichnung | Segmente | Texte | Füllungen | Frame | wasm-Heap-Spitze |
 | --- | --- | --- | --- | --- | --- |
-| AC-02-D_t8.dwg (6.2 MB) | 3,431,058 | 1,902 | 2,261 | 9.6 ms | 98 MB |
-| AC-02-ES_t8.dwg (1.3 MB) | 5,009,197 | 6,531 | 790 | 14.3 ms | 124 MB |
+| AC-02-D_t8.dwg (6.2 MB) | 353,344 | 1,903 | 2,261 | 2.6 ms | 61 MB |
+| AC-02-ES_t8.dwg (1.3 MB) | 765,521 | 6,531 | 790 | 6.4 ms | 52 MB |
 
 Das Dekodieren einer großen Zeichnung (etwa 30 ms) findet im Worker statt; der Hauptthread übernimmt nur den GPU-Upload, sodass das Panel während des Öffnens einer Zeichnung interaktiv bleibt.
 

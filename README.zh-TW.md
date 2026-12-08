@@ -21,7 +21,7 @@ dsh plugin --profile desktop add dsh-shiliu-cad-preview
 ```
 
 也可以在 **Plugins**（外掛）裡搜尋 `dsh-shiliu-cad-preview` 安裝。`shiliu-cad-core` 會
-作為相依套件一併安裝（解開後約 10 MB：3.6 MB 的 wasm 二進位檔、6.2 MB 的內建範例
+作為相依套件一併安裝（解開後約 10 MB：3.7 MB 的 wasm 二進位檔、6.2 MB 的內建範例
 圖面，以及約 180 KB 的指令碼）。
 
 ## 使用
@@ -52,8 +52,8 @@ dsh plugin --profile desktop add dsh-shiliu-cad-preview
 
 | 圖面 | 段 | 文字 | 填充 | 一幀 | wasm 堆積峰值 |
 | --- | --- | --- | --- | --- | --- |
-| AC-02-D_t8.dwg（6.2 MB） | 3,431,058 | 1,902 | 2,261 | 9.6 ms | 98 MB |
-| AC-02-ES_t8.dwg（1.3 MB） | 5,009,197 | 6,531 | 790 | 14.3 ms | 124 MB |
+| AC-02-D_t8.dwg（6.2 MB） | 353,344 | 1,903 | 2,261 | 2.6 ms | 61 MB |
+| AC-02-ES_t8.dwg（1.3 MB） | 765,521 | 6,531 | 790 | 6.4 ms | 52 MB |
 
 解碼大圖（約 30 ms）在 worker 中進行，主執行緒只承擔 GPU 上傳，因此圖面開啟期間
 面板仍可互動。

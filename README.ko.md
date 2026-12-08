@@ -23,7 +23,7 @@ dsh plugin --profile desktop add dsh-shiliu-cad-preview
 ```
 
 **Plugins**（플러그인）에서 `dsh-shiliu-cad-preview`를 검색해 설치할 수도 있습니다.
-`shiliu-cad-core`는 의존성으로 함께 설치됩니다(압축을 풀면 약 10 MB: 3.6 MB wasm
+`shiliu-cad-core`는 의존성으로 함께 설치됩니다(압축을 풀면 약 10 MB: 3.7 MB wasm
 바이너리, 6.2 MB 내장 샘플 도면, 약 180 KB 스크립트).
 
 ## 사용법
@@ -57,8 +57,8 @@ dsh plugin --profile desktop add dsh-shiliu-cad-preview
 
 | 도면 | 세그먼트 | 텍스트 | 채우기 | 프레임 | wasm 힙 최대치 |
 | --- | --- | --- | --- | --- | --- |
-| AC-02-D_t8.dwg(6.2 MB) | 3,431,058 | 1,902 | 2,261 | 9.6 ms | 98 MB |
-| AC-02-ES_t8.dwg(1.3 MB) | 5,009,197 | 6,531 | 790 | 14.3 ms | 124 MB |
+| AC-02-D_t8.dwg(6.2 MB) | 353,344 | 1,903 | 2,261 | 2.6 ms | 61 MB |
+| AC-02-ES_t8.dwg(1.3 MB) | 765,521 | 6,531 | 790 | 6.4 ms | 52 MB |
 
 큰 도면의 디코딩(약 30 ms)은 worker에서 이루어지고 메인 스레드는 GPU 업로드만
 담당하므로, 도면을 여는 동안에도 패널은 계속 조작할 수 있습니다.
