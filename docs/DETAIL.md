@@ -46,8 +46,8 @@ Drawings live in `$DSH_HOME/shiliu-cad/files/`; a single upload tops out at 300 
 
 | drawing | segments | texts | fills | frame | wasm heap peak |
 | --- | --- | --- | --- | --- | --- |
-| AC-02-D_t8.dwg | 3,431,058 | 1,902 | 2,261 | 9.6 ms | 98 MB |
-| AC-02-ES_t8.dwg | 5,009,197 | 6,531 | 790 | 14.3 ms | 124 MB |
+| AC-02-D_t8.dwg | 353,344 | 1,903 | 2,261 | 2.6 ms | 61 MB |
+| AC-02-ES_t8.dwg | 765,521 | 6,531 | 790 | 6.4 ms | 52 MB |
 
 Decoding (about 30 ms) happens entirely in the worker and the main thread only carries the GPU
 upload, so no long task above 54 ms runs while a drawing opens.

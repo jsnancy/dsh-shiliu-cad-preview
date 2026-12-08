@@ -35,8 +35,8 @@ Zeichnungen liegen in `$DSH_HOME/shiliu-cad/files/`; ein einzelner Upload ist au
 
 | Zeichnung | Segmente | Texte | Füllungen | Frame | wasm-Heap-Spitze |
 | --- | --- | --- | --- | --- | --- |
-| AC-02-D_t8.dwg | 3,431,058 | 1,902 | 2,261 | 9.6 ms | 98 MB |
-| AC-02-ES_t8.dwg | 5,009,197 | 6,531 | 790 | 14.3 ms | 124 MB |
+| AC-02-D_t8.dwg | 353,344 | 1,903 | 2,261 | 2.6 ms | 61 MB |
+| AC-02-ES_t8.dwg | 765,521 | 6,531 | 790 | 6.4 ms | 52 MB |
 
 Das Dekodieren (etwa 30 ms) findet vollständig im Worker statt, und der Hauptthread übernimmt nur den GPU-Upload; während des Öffnens läuft daher kein Long Task über 54 ms.
 
